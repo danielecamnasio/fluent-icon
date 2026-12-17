@@ -18,7 +18,7 @@ mapping={
 'com.android.deskclock':['com.sec.android.app.clockpackage/.ClockPackage'],
 'com.android.email':['com.samsung.android.email.provider/com.samsung.android.email.ui.activity.MessageListXL'],
 'com.android.gallery3d':['com.sec.android.gallery3d/.app.GalleryActivity'],
-'com.android.mms':['com.samsung.android.messaging/.ui.view.main.WithActivity','com.google.android.apps.messaging/.ui.ConversationListActivity'],
+'com.android.mms':['com.samsung.android.messaging/.ui.view.main.WithActivity','com.samsung.android.messaging/.ui.view.main.MainActivity','com.samsung.android.messaging/.ui.view.main.MessageListActivity','com.samsung.android.messaging/.ui.view.main.ConversationListActivity','com.samsung.android.messaging/.ui.view.main.WithActivityAlias','com.samsung.android.messaging/.ui.view.main.MainActivityAlias','com.samsung.android.messaging/.ui.view.main.LauncherActivity','com.samsung.android.messaging/.ui.view.main.WithActivityForLauncher','com.google.android.apps.messaging/.ui.ConversationListActivity'],
 'com.google.android.apps.messages':['com.google.android.apps.messaging/.ui.ConversationListActivity'],
 'com.android.settings':['com.android.settings/.Settings'],
 'com.android.soundrecorder':['com.sec.android.app.voicenote/.main.VNMainActivity'],

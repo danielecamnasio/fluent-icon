@@ -22,8 +22,8 @@ jobs:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
       - run: python3 generate_icons.py
       - run: gradle :app:assembleDebug --stacktrace
-      - run: cp app/build/outputs/apk/debug/app-debug.apk FluentIcons-1.0.0-beta.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk FluentIcons-1.0.1-beta.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: FluentIcons-1.0.0-beta
-          path: FluentIcons-1.0.0-beta.apk
+          name: FluentIcons-1.0.1-beta
+          path: FluentIcons-1.0.1-beta.apk
