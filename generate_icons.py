@@ -11,8 +11,11 @@ with ZipFile('FluentIcons-1.1.0-Android.zip') as z:
    p.parent.mkdir(parents=True,exist_ok=True)
    p.write_bytes(z.read(name))
 d=base/'res/drawable-nodpi'
+for filename in ('fluent_clock.png','fluent_phone.png','fluent_voice_recorder.png'):
+ p=Path(filename)
+ (d/p.name).write_bytes(p.read_bytes())
 names={p.stem for p in d.glob('*.png')}
-assert len(names)==30, names
+assert len(names)==33, names
 root=E.parse(base/'assets/appfilter.xml').getroot()
 for item in list(root):
  c=item.get('component','')
@@ -27,6 +30,10 @@ def add(component,drawable):
 add('com.android.vending/com.android.vending.AssetBrowserActivity','fluent_microsoft_store_2021_light')
 add('com.microsoft.amp.apps.bingweather/com.microsoft.amp.apps.bingweather.MainActivity','fluent_weathericon')
 add('com.microsoft.amp.apps.bingweather/com.microsoft.amp.apps.bingweather.WeatherActivity','fluent_weathericon')
+add('com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage','fluent_clock')
+add('com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity','fluent_phone')
+add('com.sec.android.app.dialertab/com.sec.android.app.dialertab.DialerTabActivity','fluent_phone')
+add('com.sec.android.app.voicenote/com.sec.android.app.voicenote.main.VNMainActivity','fluent_voice_recorder')
 for p in [base/'assets/appfilter.xml',base/'res/xml/appfilter.xml']:
  E.ElementTree(root).write(p,encoding='utf-8',xml_declaration=True)
 root=E.Element('resources')
