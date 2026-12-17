@@ -36,6 +36,8 @@ mapping={
 'com.android.mediacenter':['com.sec.android.app.music/.common.activity.MusicMainActivity'],
 }
 root=E.Element('resources')
+E.SubElement(root,'iconback',img1='fallback_white')
+E.SubElement(root,'scale',factor='0.70')
 seen=set()
 for src,components in mapping.items():
  if src not in names: continue
