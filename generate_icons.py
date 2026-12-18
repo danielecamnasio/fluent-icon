@@ -1,47 +1,73 @@
+"""Generate Android icon-pack resources from the root PNG catalog and mapping file."""
+import json
 from pathlib import Path
-from zipfile import ZipFile
-import xml.etree.ElementTree as E
-base=Path('app/src/main')
-old='fluent_microsoft_power_automate__2020_'
-with ZipFile('FluentIcons-1.1.0-Android.zip') as z:
- for name in z.namelist():
-  if name.startswith('app/src/main/') and not name.endswith('/') and old not in name:
-   p=Path(name)
-   assert '..' not in p.parts
-   p.parent.mkdir(parents=True,exist_ok=True)
-   p.write_bytes(z.read(name))
-d=base/'res/drawable-nodpi'
-for filename in ('fluent_clock.png','fluent_phone.png','fluent_voice_recorder.png'):
- p=Path(filename)
- (d/p.name).write_bytes(p.read_bytes())
-names={p.stem for p in d.glob('*.png')}
-assert len(names)==33, names
-root=E.parse(base/'assets/appfilter.xml').getroot()
-for item in list(root):
- c=item.get('component','')
- n=item.get('drawable','')
- if n not in names or c.startswith(('ComponentInfo{com.samsung.android.email.provider/','ComponentInfo{com.sec.android.app.samsungapps/','ComponentInfo{com.sec.android.daemonapp/','ComponentInfo{com.google.android.apps.photos/','ComponentInfo{com.sec.android.app.music/')):
-  root.remove(item)
-def add(component,drawable):
- assert drawable in names
- c='ComponentInfo{'+component+'}'
- if not any(i.get('component')==c for i in root):
-  E.SubElement(root,'item',component=c,drawable=drawable)
-add('com.android.vending/com.android.vending.AssetBrowserActivity','fluent_microsoft_store_2021_light')
-add('com.microsoft.amp.apps.bingweather/com.microsoft.amp.apps.bingweather.MainActivity','fluent_weathericon')
-add('com.microsoft.amp.apps.bingweather/com.microsoft.amp.apps.bingweather.WeatherActivity','fluent_weathericon')
-add('com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage','fluent_clock')
-add('com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity','fluent_phone')
-add('com.sec.android.app.dialertab/com.sec.android.app.dialertab.DialerTabActivity','fluent_phone')
-add('com.sec.android.app.voicenote/com.sec.android.app.voicenote.main.VNMainActivity','fluent_voice_recorder')
-for p in [base/'assets/appfilter.xml',base/'res/xml/appfilter.xml']:
- E.ElementTree(root).write(p,encoding='utf-8',xml_declaration=True)
-root=E.Element('resources')
-for n in sorted(names): E.SubElement(root,'item',drawable=n)
-for p in [base/'assets/drawable.xml',base/'res/xml/drawable.xml']:
- E.ElementTree(root).write(p,encoding='utf-8',xml_declaration=True)
-root=E.Element('resources')
-arr=E.SubElement(root,'string-array',name='icons')
-for n in sorted(names): E.SubElement(arr,'item').text=n
-E.ElementTree(root).write(base/'res/values/icons.xml',encoding='utf-8',xml_declaration=True)
-print('Prepared',len(names),'icons')
+import re
+import shutil
+import struct
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent
+BASE = ROOT / "app/src/main"
+DRAWABLE = BASE / "res/drawable-nodpi"
+NAME = re.compile(r"fluent_[a-z0-9_]+")
+COMPONENT = re.compile(r"[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+")
+
+def write_xml(root, paths):
+    ET.indent(root, space="  ")
+    for path in paths:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+def main():
+    sources = {p.stem: p for p in sorted(ROOT.glob("fluent_*.png"))}
+    if not sources or "fluent_app" not in sources:
+        raise ValueError("Missing icon catalog or official app icon")
+    for name, path in sources.items():
+        data = path.read_bytes()
+        if not NAME.fullmatch(name) or data[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+            raise ValueError(f"Invalid Android PNG: {path.name}")
+        width, height = struct.unpack(">II", data[16:24])
+        expected = 512 if name == "fluent_app" else 192
+        if (width, height) != (expected, expected):
+            raise ValueError(f"{path.name}: expected {expected}x{expected}, got {width}x{height}")
+
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate mapping: {key}")
+            result[key] = value
+        return result
+
+    mappings = json.loads((ROOT / "icon_mappings.json").read_text(encoding="utf-8"),
+                          object_pairs_hook=unique_keys)
+    for component, drawable in mappings.items():
+        if not COMPONENT.fullmatch(component) or drawable not in sources:
+            raise ValueError(f"Invalid mapping: {component} -> {drawable}")
+
+    DRAWABLE.mkdir(parents=True, exist_ok=True)
+    for stale in DRAWABLE.glob("fluent_*.png"):
+        if stale.stem not in sources:
+            stale.unlink()
+    for name, path in sources.items():
+        shutil.copyfile(path, DRAWABLE / path.name)
+
+    filters = ET.Element("resources")
+    for component, drawable in sorted(mappings.items()):
+        ET.SubElement(filters, "item", component=f"ComponentInfo{{{component}}}", drawable=drawable)
+    write_xml(filters, (BASE / "assets/appfilter.xml", BASE / "res/xml/appfilter.xml"))
+
+    catalog = ET.Element("resources")
+    for name in sorted(sources):
+        ET.SubElement(catalog, "item", drawable=name)
+    write_xml(catalog, (BASE / "assets/drawable.xml", BASE / "res/xml/drawable.xml"))
+
+    resources = ET.Element("resources")
+    array = ET.SubElement(resources, "string-array", name="icons")
+    for name in sorted(sources):
+        ET.SubElement(array, "item").text = name
+    write_xml(resources, (BASE / "res/values/icons.xml",))
+    print(f"Prepared {len(sources)} icons and {len(mappings)} component mappings")
+
+if __name__ == "__main__":
+    main()

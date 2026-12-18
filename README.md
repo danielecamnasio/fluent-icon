@@ -1,2 +1,13 @@
-# fluent-icon
-Fluen Icon Pack for Microsoft Launcher
+# Fluent Icons
+
+Android icon pack for Microsoft Launcher (Android 12 or later).
+
+## Add or replace an icon
+
+- Add a root-level PNG named `fluent_<name>.png`, 192 × 192 pixels, transparent background.
+- To replace an icon, keep its existing filename. The official application icon is `fluent_app.png` (512 × 512 pixels).
+- Add or update the exact launcher component in `icon_mappings.json` using the form `package/activity` and the drawable name without the extension.
+- Run `python3 generate_icons.py`. This validates the PNGs and mappings and regenerates the resource catalog and both copies of the appfilter.
+- The GitHub Actions workflow runs the generator and builds the debug APK on pushes to main.
+
+If a launcher component is not mapped, its original application icon is left unchanged.
