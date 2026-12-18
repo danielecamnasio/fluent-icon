@@ -19,8 +19,6 @@ EXCLUSIVE_PACKAGES = {
     "fluent_xbox": ["com.microsoft.xboxone.smartglass"],
     "fluent_outlook": ["com.microsoft.office.outlook"],
     "fluent_weather": ["com.microsoft.amp.apps.bingweather"],
-    "fluent_store": ["com.android.vending"],
-    "fluent_player": ["com.samsung.android.video"],
 }
 
 def write_xml(root, paths):
