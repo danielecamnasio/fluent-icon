@@ -12,6 +12,17 @@ DRAWABLE = BASE / "res/drawable-nodpi"
 NAME = re.compile(r"fluent_[a-z0-9_]+")
 COMPONENT = re.compile(r"[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+")
 
+EXCLUSIVE_PACKAGES = {
+    "fluent_copilot": ["com.microsoft.copilot"],
+    "fluent_edge": ["com.microsoft.emmx"],
+    "fluent_onenote": ["com.microsoft.office.onenote"],
+    "fluent_xbox": ["com.microsoft.xboxone.smartglass"],
+    "fluent_outlook": ["com.microsoft.office.outlook"],
+    "fluent_weather": ["com.microsoft.amp.apps.bingweather"],
+    "fluent_store": ["com.android.vending"],
+    "fluent_player": ["com.samsung.android.video"],
+}
+
 def write_xml(root, paths):
     ET.indent(root, space="  ")
     for path in paths:
@@ -44,6 +55,9 @@ def main():
     for component, drawable in mappings.items():
         if not COMPONENT.fullmatch(component) or drawable not in sources:
             raise ValueError(f"Invalid mapping: {component} -> {drawable}")
+        allowed = EXCLUSIVE_PACKAGES.get(drawable)
+        if allowed and component.split("/", 1)[0] not in allowed:
+            raise ValueError(f"Icon reserved for its own app: {component} -> {drawable}")
 
     DRAWABLE.mkdir(parents=True, exist_ok=True)
     for stale in DRAWABLE.glob("fluent_*.png"):
