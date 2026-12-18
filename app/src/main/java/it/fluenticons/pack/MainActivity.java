@@ -33,42 +33,48 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         // Keep the native layout and GridView used by the working 1.2.2 build.
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setFitsSystemWindows(true);
+        container.setBackgroundColor(Color.rgb(32, 32, 32));
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(20), dp(28), dp(20), dp(16));
-        root.setFitsSystemWindows(true);
-        root.setBackgroundColor(Color.rgb(245, 246, 249));
+        root.setPadding(dp(32), dp(28), dp(20), dp(16));
+        root.setBackgroundColor(Color.rgb(32, 32, 32));
+        container.addView(root, new LinearLayout.LayoutParams(-1, -1));
 
         TextView title = new TextView(this);
         title.setText("Fluent Icons");
         title.setTextSize(30);
-        title.setTextColor(Color.rgb(32, 36, 44));
+        title.setTextColor(Color.rgb(243, 243, 243));
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         root.addView(title);
 
         TextView info = new TextView(this);
         info.setText("Richiedi nuove icone");
         info.setTextSize(18);
-        info.setTextColor(Color.rgb(32, 36, 44));
+        info.setTextColor(Color.rgb(243, 243, 243));
         info.setPadding(0, dp(18), 0, dp(4));
         root.addView(info);
 
         Button copy = new Button(this);
         copy.setAllCaps(false);
         copy.setText("Copia Activity installate");
-        copy.setTextColor(Color.WHITE);
-        copy.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(9, 103, 181)));
+        copy.setTextColor(Color.rgb(16, 35, 46));
+        copy.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(96, 205, 255)));
         root.addView(copy);
         copy.setOnClickListener(v -> scan(true));
 
         Button preview = new Button(this);
         preview.setAllCaps(false);
         preview.setText("Mostra elenco");
+        preview.setTextColor(Color.rgb(243, 243, 243));
+        preview.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(58, 58, 58)));
         root.addView(preview);
         preview.setOnClickListener(v -> scan(false));
 
         status = new TextView(this);
-        status.setTextColor(Color.rgb(70, 77, 88));
+        status.setTextColor(Color.rgb(189, 189, 189));
         status.setText("Seleziona un'azione per leggere le Activity.");
         status.setPadding(0, dp(6), 0, dp(12));
         root.addView(status);
@@ -76,7 +82,7 @@ public class MainActivity extends Activity {
         TextView catalogTitle = new TextView(this);
         catalogTitle.setText("Catalogo icone");
         catalogTitle.setTextSize(18);
-        catalogTitle.setTextColor(Color.rgb(32, 36, 44));
+        catalogTitle.setTextColor(Color.rgb(243, 243, 243));
         catalogTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         root.addView(catalogTitle);
 
@@ -99,7 +105,7 @@ public class MainActivity extends Activity {
                 return im;
             }
         });
-        setContentView(root);
+        setContentView(container);
     }
 
     private void scan(boolean copy) {
