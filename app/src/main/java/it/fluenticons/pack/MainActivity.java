@@ -16,6 +16,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -26,7 +27,9 @@ import java.util.TreeSet;
 public class MainActivity extends Activity {
     private int background, surface, foreground, secondary, outline, accent;
     private TextView status, activityList;
-    private Button show;
+    private Button show, copyButton;
+    private boolean scanning;
+    private static final String TAG = "FluentIcons";
     private int dp(float value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
@@ -81,28 +84,67 @@ public class MainActivity extends Activity {
         i.addCategory(Intent.CATEGORY_LAUNCHER);
         TreeSet<String> result = new TreeSet<>();
         for (ResolveInfo r : getPackageManager().queryIntentActivities(i, 0)) {
-            if (r.activityInfo != null) {
+            if (r != null && r.activityInfo != null && r.activityInfo.packageName != null
+                    && r.activityInfo.name != null) {
                 result.add(r.activityInfo.packageName + "/" + r.activityInfo.name);
             }
         }
         return result;
     }
     private void refresh(boolean copy) {
-        TreeSet<String> items = installedActivities();
-        String value = String.join("\n", items);
-        activityList.setText(value.isEmpty() ? "Nessuna Activity disponibile." : value);
-        if (copy && !items.isEmpty()) {
-            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            if (clipboard != null) {
-                clipboard.setPrimaryClip(ClipData.newPlainText("Activities", value));
-                status.setText(items.size() + " Activity copiate negli appunti.");
-                return;
+        if (scanning) return;
+        scanning = true;
+        copyButton.setEnabled(false);
+        show.setEnabled(false);
+        status.setText("Lettura delle Activity in corso…");
+        new Thread(() -> {
+            try {
+                TreeSet<String> items = installedActivities();
+                String value = String.join("\n", items);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    try {
+                        activityList.setText(value.isEmpty() ? "Nessuna Activity disponibile." : value);
+                        if (copy && !items.isEmpty()) {
+                            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                            if (clipboard == null) throw new IllegalStateException("Clipboard unavailable");
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Activities", value));
+                            status.setText(items.size() + " Activity copiate negli appunti.");
+                        } else {
+                            status.setText(items.size() + " Activity disponibili.");
+                        }
+                    } catch (RuntimeException error) {
+                        Log.e(TAG, "Activity result failed", error);
+                        status.setText("Impossibile completare l'operazione. Riprova.");
+                    } finally {
+                        finishScan();
+                    }
+                });
+            } catch (RuntimeException error) {
+                Log.e(TAG, "Activity scan failed", error);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    status.setText("Impossibile leggere le Activity. Riprova.");
+                    finishScan();
+                });
             }
-        }
-        status.setText(items.size() + " Activity disponibili.");
+        }, "fluent-activity-scan").start();
+    }
+    private void finishScan() {
+        scanning = false;
+        copyButton.setEnabled(true);
+        show.setEnabled(true);
     }
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        try {
+            buildScreen();
+        } catch (RuntimeException error) {
+            Log.e(TAG, "Screen initialization failed; opening basic view", error);
+            buildBasicScreen();
+        }
+    }
+    private void buildScreen() {
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
         background = dark ? 0xff18191c : 0xfff3f5f8;
@@ -112,15 +154,6 @@ public class MainActivity extends Activity {
         outline = dark ? 0xff3d4149 : 0xffdce1e8;
         accent = dark ? 0xff1766b0 : 0xff0967b5;
 
-        getWindow().setDecorFitsSystemWindows(false);
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
-        WindowInsetsController controller = getWindow().getInsetsController();
-        if (controller != null) {
-            int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            controller.setSystemBarsAppearance(dark ? 0 : mask, mask);
-        }
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(background);
@@ -150,28 +183,26 @@ public class MainActivity extends Activity {
         LinearLayout requests = card();
         add(requests, label("Richiedi nuove icone", 17, foreground, true), 0);
         add(requests, label("Copia le Activity installate e condividi l'elenco per associare le icone alle app.", 14, secondary, false), 6);
-        Button copy = action("Copia Activity installate", true);
-        add(requests, copy, 16);
+        copyButton = action("Copia Activity installate", true);
+        add(requests, copyButton, 16);
         show = action("Mostra elenco", false);
         add(requests, show, 8);
-        status = label("", 13, secondary, false);
+        status = label("Premi un pulsante per leggere le Activity.", 13, secondary, false);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         add(requests, status, 10);
         activityList = label("", 12, foreground, false);
         activityList.setTypeface(Typeface.MONOSPACE);
-        activityList.setTextIsSelectable(true);
         activityList.setVisibility(View.GONE);
         activityList.setPadding(dp(10), dp(10), dp(10), dp(10));
         activityList.setBackground(shape(background, 6, outline));
         add(requests, activityList, 10);
-        copy.setOnClickListener(v -> refresh(true));
+        copyButton.setOnClickListener(v -> refresh(true));
         show.setOnClickListener(v -> {
             boolean open = activityList.getVisibility() != View.VISIBLE;
-            if (open) refresh(false);
             activityList.setVisibility(open ? View.VISIBLE : View.GONE);
             show.setText(open ? "Nascondi elenco" : "Mostra elenco");
+            if (open) refresh(false);
         });
-        refresh(false);
         add(root, requests, 12);
 
         String[] names = getResources().getStringArray(R.array.icons);
@@ -199,6 +230,42 @@ public class MainActivity extends Activity {
         }
         add(root, catalogue, 12);
         add(root, label("Microsoft Launcher: Impostazioni > Aspetto > Pacchetto icone", 13, secondary, false), 18);
+        setContentView(scroll);
+        scroll.requestApplyInsets();
+        scroll.post(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            try {
+                WindowInsetsController controller = scroll.getWindowInsetsController();
+                if (controller != null) {
+                    int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    controller.setSystemBarsAppearance(dark ? 0 : mask, mask);
+                }
+            } catch (RuntimeException error) {
+                Log.w(TAG, "System bar appearance unavailable", error);
+            }
+        });
+    }
+    private void buildBasicScreen() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFitsSystemWindows(true);
+        LinearLayout root = column();
+        root.setPadding(dp(20), dp(24), dp(20), dp(24));
+        add(root, label("Fluent Icons", 26, foreground, true), 0);
+        copyButton = new Button(this);
+        copyButton.setText("Copia Activity installate");
+        add(root, copyButton, 16);
+        show = new Button(this);
+        show.setText("Mostra elenco");
+        add(root, show, 8);
+        status = label("Premi un pulsante per leggere le Activity.", 14, secondary, false);
+        add(root, status, 12);
+        activityList = label("", 12, foreground, false);
+        add(root, activityList, 8);
+        copyButton.setOnClickListener(v -> refresh(true));
+        show.setOnClickListener(v -> refresh(false));
+        scroll.setBackgroundColor(background);
+        scroll.addView(root);
         setContentView(scroll);
     }
 }
