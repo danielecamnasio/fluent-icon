@@ -21,7 +21,7 @@ import java.util.Locale;
 
 final class IconCatalog {
     private static final String[] LABELS = {
-        "app=Fluent Icons", "authenticator=Authenticator", "azure=Azure", "bing=Bing",
+        "authenticator=Authenticator", "azure=Azure", "bing=Bing",
         "calculator=Calcolatrice", "camera=Fotocamera", "claude=Claude", "clock=Orologio",
         "copilot=Copilot", "edge=Edge", "excel=Excel", "explorer=Esplora file",
         "figma=Figma", "forms=Forms", "maps=Mappe", "messages=Messaggi", "msn=MSN",
