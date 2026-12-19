@@ -107,5 +107,6 @@
   "org.wordpress.android/org.wordpress.android.ui.WPLaunchActivity": "fluent_wordpress",
   "tv.twitch.android.app/tv.twitch.android.app.core.LandingActivity": "fluent_twitch",
   "tv.twitch.android.app/tv.twitch.android.apps.LandingActivity": "fluent_twitch",
+  "us.zoom.videomeetings/com.zipow.videobox.LauncherActivity": "fluent_zoom",
   "wp.wattpad/wp.wattpad.ui.activities.LoginActivity": "fluent_wattpad"
 }
