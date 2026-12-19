@@ -86,6 +86,7 @@
   "com.ss.android.ugc.trill/com.ss.android.ugc.aweme.splash.SplashActivity": "fluent_tiktok",
   "com.thetrainline/com.thetrainline.activities.home_screen.SplashScreenActivity": "fluent_trainline",
   "com.thetrainline/com.thetrainline.activities.home_screen.SplashScreenActivityHeartIcon": "fluent_trainline",
+  "com.touchtype.swiftkey/com.touchtype.LauncherActivity": "fluent_swiftkey",
   "com.tranzmate/com.moovit.app.home.HomeActivity": "fluent_moovit",
   "com.tranzmate/com.moovit.home.HomeActivity": "fluent_moovit",
   "com.trello/com.trello.home.HomeActivity": "fluent_trello",
