@@ -6,18 +6,11 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AbsListView;
-import android.widget.BaseAdapter;
 import android.widget.Button;
-import android.widget.GridView;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.TreeSet;
@@ -61,7 +54,10 @@ public class MainActivity extends Activity {
         copy.setAllCaps(false);
         copy.setText("Copia Activity installate");
         copy.setTextColor(Color.rgb(16, 35, 46));
-        copy.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(96, 205, 255)));
+        copy.setBackgroundTintList(null);
+        copy.setBackgroundResource(R.drawable.pill_primary);
+        copy.setMinHeight(dp(48));
+        copy.setPadding(dp(18), dp(10), dp(18), dp(10));
         root.addView(copy);
         copy.setOnClickListener(v -> scan(true));
 
@@ -69,8 +65,13 @@ public class MainActivity extends Activity {
         preview.setAllCaps(false);
         preview.setText("Mostra elenco");
         preview.setTextColor(Color.rgb(243, 243, 243));
-        preview.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(58, 58, 58)));
-        root.addView(preview);
+        preview.setBackgroundTintList(null);
+        preview.setBackgroundResource(R.drawable.pill_secondary);
+        preview.setMinHeight(dp(48));
+        preview.setPadding(dp(18), dp(10), dp(18), dp(10));
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, -2);
+        previewParams.topMargin = dp(8);
+        root.addView(preview, previewParams);
         preview.setOnClickListener(v -> scan(false));
 
         status = new TextView(this);
@@ -86,25 +87,7 @@ public class MainActivity extends Activity {
         catalogTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         root.addView(catalogTitle);
 
-        GridView grid = new GridView(this);
-        grid.setNumColumns(4);
-        root.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1));
-        String[] names = getResources().getStringArray(R.array.icons);
-        grid.setAdapter(new BaseAdapter() {
-            @Override public int getCount() { return names.length; }
-            @Override public Object getItem(int position) { return names[position]; }
-            @Override public long getItemId(int position) { return position; }
-            @Override public View getView(int position, View old, ViewGroup parent) {
-                ImageView im = old instanceof ImageView ? (ImageView) old : new ImageView(MainActivity.this);
-                im.setPadding(dp(10), dp(10), dp(10), dp(10));
-                im.setLayoutParams(new AbsListView.LayoutParams(-1, dp(68)));
-                im.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                int resource = getResources().getIdentifier(names[position], "drawable", getPackageName());
-                if (resource != 0) im.setImageResource(resource);
-                im.setContentDescription(names[position]);
-                return im;
-            }
-        });
+        root.addView(IconCatalog.create(this), new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(container);
     }
 
