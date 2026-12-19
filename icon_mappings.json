@@ -27,6 +27,7 @@
   "com.microsoft.bing/com.microsoft.bing.BingActivity": "fluent_bing",
   "com.microsoft.bing/com.microsoft.bing.MainActivity": "fluent_bing",
   "com.microsoft.copilot/com.microsoft.copilot.MainActivity": "fluent_copilot",
+  "com.microsoft.designer/com.microsoft.designer.app.home.view.launch.DesignerLoginActivity": "fluent_designer",
   "com.microsoft.emmx/com.google.android.apps.chrome.Main": "fluent_edge",
   "com.microsoft.emmx/com.microsoft.ruby.Main": "fluent_edge",
   "com.microsoft.flow/com.microsoft.flow.MainActivity": "fluent_powerautomate",
