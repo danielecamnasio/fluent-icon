@@ -77,6 +77,8 @@
   "com.tranzmate/com.moovit.home.HomeActivity": "fluent_moovit",
   "com.trello/com.trello.home.HomeActivity": "fluent_trello",
   "com.udemy.android/com.udemy.android.SplashActivity": "fluent_udemy",
+  "com.whatsapp/com.whatsapp.HomeActivity": "fluent_whatsapp",
+  "com.whatsapp/com.whatsapp.Main": "fluent_whatsapp",
   "com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity": "fluent_tiktok",
   "com.zhiliaoapp.musically/com.zhiliaoapp.musically.MainActivity": "fluent_tiktok",
   "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon": "fluent_telegram",
