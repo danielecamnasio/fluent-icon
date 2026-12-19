@@ -53,6 +53,8 @@ def main():
     for component, drawable in mappings.items():
         if not COMPONENT.fullmatch(component) or drawable not in sources:
             raise ValueError(f"Invalid mapping: {component} -> {drawable}")
+        if drawable == "fluent_app":
+            raise ValueError("The pack logo is reserved for the application manifest")
         allowed = EXCLUSIVE_PACKAGES.get(drawable)
         if allowed and component.split("/", 1)[0] not in allowed:
             raise ValueError(f"Icon reserved for its own app: {component} -> {drawable}")
@@ -69,17 +71,18 @@ def main():
         ET.SubElement(filters, "item", component=f"ComponentInfo{{{component}}}", drawable=drawable)
     write_xml(filters, (BASE / "assets/appfilter.xml", BASE / "res/xml/appfilter.xml"))
 
+    selectable = sorted(name for name in sources if name != "fluent_app")
     catalog = ET.Element("resources")
-    for name in sorted(sources):
+    for name in selectable:
         ET.SubElement(catalog, "item", drawable=name)
     write_xml(catalog, (BASE / "assets/drawable.xml", BASE / "res/xml/drawable.xml"))
 
     resources = ET.Element("resources")
     array = ET.SubElement(resources, "string-array", name="icons")
-    for name in sorted(sources):
+    for name in selectable:
         ET.SubElement(array, "item").text = name
     write_xml(resources, (BASE / "res/values/icons.xml",))
-    print(f"Prepared {len(sources)} icons and {len(mappings)} component mappings")
+    print(f"Prepared {len(selectable)} selectable icons, pack logo, and {len(mappings)} component mappings")
 
 if __name__ == "__main__":
     main()
