@@ -54,5 +54,6 @@
   "org.telegram.messenger.web/org.telegram.ui.LaunchActivity": "fluent_telegram",
   "org.telegram.messenger/org.telegram.messenger.DefaultIcon": "fluent_telegram",
   "org.telegram.messenger/org.telegram.messenger.LaunchActivity": "fluent_telegram",
-  "org.telegram.messenger/org.telegram.ui.LaunchActivity": "fluent_telegram"
+  "org.telegram.messenger/org.telegram.ui.LaunchActivity": "fluent_telegram",
+  "com.microsoft.translator/com.microsoft.translator.TranslateHomeActivity": "fluent_translator"
 }
