@@ -2,6 +2,13 @@
   "com.android.settings/com.android.settings.Settings": "fluent_settings",
   "com.android.vending/com.android.vending.AssetBrowserActivity": "fluent_store",
   "com.anthropic.claude/com.anthropic.claude.MainActivity": "fluent_claude",
+  "com.brave.browser/com.google.android.apps.chrome.Main": "fluent_brave",
+  "com.canva.editor/com.canva.app.editor.splash.SplashActivity": "fluent_canva",
+  "com.discord/com.discord.MainActivity": "fluent_discord",
+  "com.discord/com.discord.app.AppActivity$Main": "fluent_discord",
+  "com.discord/com.discord.app.AppActivityMain": "fluent_discord",
+  "com.discord/com.discord.main.MainActivity": "fluent_discord",
+  "com.discord/com.discord.main.MainDefault": "fluent_discord",
   "com.figma.mirror/com.figma.mirror.MainActivity": "fluent_figma",
   "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity": "fluent_messages",
   "com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity": "fluent_youtube",
@@ -29,6 +36,7 @@
   "com.microsoft.skydrive/com.microsoft.skydrive.MainActivity": "fluent_onedrive",
   "com.microsoft.teams/com.microsoft.teams.Launcher": "fluent_teams",
   "com.microsoft.teams/com.microsoft.teams.MainActivity": "fluent_teams",
+  "com.microsoft.translator/com.microsoft.translator.TranslateHomeActivity": "fluent_translator",
   "com.microsoft.xboxone.smartglass/com.microsoft.xboxone.smartglass.MainActivity": "fluent_xbox",
   "com.paypal.android.p2pmobile/com.paypal.android.p2pmobile.startup.activities.StartupActivity": "fluent_paypal",
   "com.samsung.android.app.contacts/com.samsung.android.contacts.contactslist.PeopleActivity": "fluent_people",
@@ -53,6 +61,5 @@
   "org.telegram.messenger.web/org.telegram.ui.LaunchActivity": "fluent_telegram",
   "org.telegram.messenger/org.telegram.messenger.DefaultIcon": "fluent_telegram",
   "org.telegram.messenger/org.telegram.messenger.LaunchActivity": "fluent_telegram",
-  "org.telegram.messenger/org.telegram.ui.LaunchActivity": "fluent_telegram",
-  "com.microsoft.translator/com.microsoft.translator.TranslateHomeActivity": "fluent_translator"
+  "org.telegram.messenger/org.telegram.ui.LaunchActivity": "fluent_telegram"
 }
