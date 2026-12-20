@@ -98,6 +98,8 @@
   "com.whatsapp/com.whatsapp.Main": "fluent_whatsapp",
   "com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity": "fluent_tiktok",
   "com.zhiliaoapp.musically/com.zhiliaoapp.musically.MainActivity": "fluent_tiktok",
+  "de.flixbus.app/de.flixbus.app.Main": "fluent_flixbus",
+  "de.flixbus.app/de.meinfernbus.Main": "fluent_flixbus",
   "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon": "fluent_telegram",
   "org.telegram.messenger.web/org.telegram.ui.LaunchActivity": "fluent_telegram",
   "org.telegram.messenger/org.telegram.messenger.DefaultIcon": "fluent_telegram",
