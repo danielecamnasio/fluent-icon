@@ -1,5 +1,5 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'it.fluenticons.pack'; compileSdk 35; defaultConfig { applicationId 'it.fluenticons.pack'; minSdk 31; targetSdk 35; versionCode 17; versionName '1.3.3' } }
+android { namespace 'it.fluenticons.pack'; compileSdk 35; defaultConfig { applicationId 'it.fluenticons.pack'; minSdk 31; targetSdk 35; versionCode 18; versionName '1.4.0' } }
 
 android {
     signingConfigs {

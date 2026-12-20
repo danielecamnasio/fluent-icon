@@ -35,11 +35,11 @@ jobs:
             echo "::warning::FLUENT_KEYSTORE_B64 / FLUENT_KEY_PASSWORD not set, using a temporary debug key"
           fi
       - run: gradle :app:assembleDebug --stacktrace
-      - run: cp app/build/outputs/apk/debug/app-debug.apk FluentIcons-1.3.3.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk FluentIcons-1.4.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: FluentIcons-1.3.3
-          path: FluentIcons-1.3.3.apk
+          name: FluentIcons-1.4.0
+          path: FluentIcons-1.4.0.apk
 
 
   smoke:
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: FluentIcons-1.3.3
+          name: FluentIcons-1.4.0
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -66,4 +66,4 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: python3 tools/smoke_activity.py FluentIcons-1.3.3.apk main
+          script: python3 tools/smoke_activity.py FluentIcons-1.4.0.apk main
