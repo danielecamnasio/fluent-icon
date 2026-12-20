@@ -26,6 +26,8 @@
   "com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity": "fluent_youtube",
   "com.imaginecurve.curve.prd/com.curve.startup.launch.LaunchActivity": "fluent_curve",
   "com.imaginecurve.curve.prd/com.imaginecurve.curve.startup.launch.LaunchActivity": "fluent_curve",
+  "com.instagram.barcelona/com.instagram.barcelona.mainactivity.BarcelonaActivity": "fluent_threads",
+  "com.instagram.basel/com.instagram.basel.mainactivity.BaselActivity": "fluent_edits",
   "com.meetup/com.meetup.activity.Bootstrap": "fluent_meetup",
   "com.meetup/com.meetup.feature.legacy.activity.BootstrapActivity": "fluent_meetup",
   "com.microsoft.amp.apps.bingnews/com.microsoft.amp.apps.bingnews.MainActivity": "fluent_msn",
