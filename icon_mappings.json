@@ -102,6 +102,8 @@
   "com.zhiliaoapp.musically/com.zhiliaoapp.musically.MainActivity": "fluent_tiktok",
   "de.flixbus.app/de.flixbus.app.Main": "fluent_flixbus",
   "de.flixbus.app/de.meinfernbus.Main": "fluent_flixbus",
+  "de.number26.android/de.number26.machete.android.refactor.presentation.settings.customize_icon.launch_aliases.TealActivityLauncher": "fluent_n26",
+  "de.number26.android/de.number26.machete.android.ui.landing.LandingActivity": "fluent_n26",
   "org.domestika/org.domestika.splash.presentation.activities.SplashActivity": "fluent_domestika",
   "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon": "fluent_telegram",
   "org.telegram.messenger.web/org.telegram.ui.LaunchActivity": "fluent_telegram",
