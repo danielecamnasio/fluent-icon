@@ -85,6 +85,7 @@
   "com.snapchat.android/com.snapchat.android.LauncherActivity": "fluent_snapchat",
   "com.spotify.music/com.spotify.music.MainActivity": "fluent_spotify",
   "com.ss.android.ugc.trill/com.ss.android.ugc.aweme.splash.SplashActivity": "fluent_tiktok",
+  "com.tempmail/com.tempmail.activities.splash.SplashActivity": "fluent_tempmail",
   "com.thetrainline/com.thetrainline.activities.home_screen.SplashScreenActivity": "fluent_trainline",
   "com.thetrainline/com.thetrainline.activities.home_screen.SplashScreenActivityHeartIcon": "fluent_trainline",
   "com.touchtype.swiftkey/com.touchtype.LauncherActivity": "fluent_swiftkey",
