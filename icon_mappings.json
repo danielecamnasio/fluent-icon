@@ -2,6 +2,7 @@
   "app.comaps.fdroid/app.organicmaps.DownloadResourcesActivity": "fluent_maps",
   "app.comaps.google/app.organicmaps.DownloadResourcesActivity": "fluent_maps",
   "app.comaps/app.organicmaps.DownloadResourcesActivity": "fluent_maps",
+  "co.mangotechnologies.clickup/MainActivity": "fluent_clickup",
   "co.mangotechnologies.clickup/co.mangotechnologies.clickup.MainActivity": "fluent_clickup",
   "com.android.settings/com.android.settings.Settings": "fluent_settings",
   "com.android.vending/com.android.vending.AssetBrowserActivity": "fluent_store",
