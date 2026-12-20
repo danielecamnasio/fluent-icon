@@ -64,6 +64,7 @@
   "com.microsoft.translator/com.microsoft.translator.TranslateHomeActivity": "fluent_translator",
   "com.microsoft.xboxone.smartglass/com.microsoft.xbox.LauncherActivity": "fluent_xbox",
   "com.microsoft.xboxone.smartglass/com.microsoft.xboxone.smartglass.MainActivity": "fluent_xbox",
+  "com.monotype.whatthefont/com.monotype.whatthefont.MainActivity": "fluent_whatthefont",
   "com.paypal.android.p2pmobile/com.paypal.android.p2pmobile.startup.activities.StartupActivity": "fluent_paypal",
   "com.samsung.android.app.contacts/com.samsung.android.contacts.contactslist.PeopleActivity": "fluent_people",
   "com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity": "fluent_phone",
