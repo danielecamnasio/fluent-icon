@@ -100,6 +100,7 @@
   "com.zhiliaoapp.musically/com.zhiliaoapp.musically.MainActivity": "fluent_tiktok",
   "de.flixbus.app/de.flixbus.app.Main": "fluent_flixbus",
   "de.flixbus.app/de.meinfernbus.Main": "fluent_flixbus",
+  "org.domestika/org.domestika.splash.presentation.activities.SplashActivity": "fluent_domestika",
   "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon": "fluent_telegram",
   "org.telegram.messenger.web/org.telegram.ui.LaunchActivity": "fluent_telegram",
   "org.telegram.messenger/org.telegram.messenger.DefaultIcon": "fluent_telegram",
